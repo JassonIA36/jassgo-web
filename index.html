@@ -121,7 +121,7 @@
   .hero-sub strong { color: #fff; }
   .acciones { display: flex; flex-wrap: wrap; gap: 1rem; }
   .sello {
-    width: clamp(150px, 38vw, 300px); aspect-ratio: 1; border-radius: 12%;
+    width: clamp(150px, 38vw, 300px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12%;
     box-shadow: 0 24px 60px rgba(0,0,0,.45); justify-self: start; rotate: -5deg;
   }
   .moto-foto { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; }
@@ -243,8 +243,10 @@
   footer h2 { font-size: clamp(2.4rem, 9vw, 5.5rem); font-stretch: 125%; }
   footer p { color: #C5CFE6; font-size: 1.15rem; }
 
-  .flota { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 10; box-shadow: 0 8px 24px rgba(0,0,0,.35); min-height: 3.5rem; padding: .9rem 1.6rem; }
-  .flota:active { transform: scale(.96); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  .flota { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 10; box-shadow: 0 8px 24px rgba(0,0,0,.35); width: 4rem; height: 4rem; min-height: 0; padding: 0; border-radius: 50%; }
+  .flota svg { width: 2rem; height: 2rem; }
+  .flota:active { transform: scale(.94); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  @media (max-width: 879px) { header.top .btn.wa { display: none; } }
   @media (min-width: 880px) { .flota { display: none; } }
 
   /* margen lateral en la propia sección con fondo, no solo en el contenedor */
@@ -394,7 +396,6 @@
 
 <a class="btn flota wa" href="#" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.4 1.35-1.95 1.4-.5.05-1.1.07-1.8-.12a14 14 0 0 1-6.1-5.1c-.9-1.2-1.5-2.5-1.4-3.7.1-.9.55-1.5 1-1.8.2-.2.5-.2.7-.2h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.9 1.5 2.1 2.5 3.6 3.2.3.1.5.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.4 0 .2 0 .9-.2 1.8Z"/></svg>
-  WhatsApp
 </a>
 
 <script type="module">
