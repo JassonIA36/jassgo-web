@@ -121,9 +121,8 @@
   .hero-sub strong { color: #fff; }
   .acciones { display: flex; flex-wrap: wrap; gap: 1rem; }
   .sello {
-    width: clamp(170px, 46vw, 300px); aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 20%; border-radius: 24px;
-    border: 4px solid var(--verde); background: #fff;
-    box-shadow: 0 24px 60px rgba(0,0,0,.45); justify-self: start; rotate: -3deg;
+    width: clamp(150px, 38vw, 300px); aspect-ratio: 1; border-radius: 12%;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45); justify-self: start; rotate: -5deg;
   }
   .moto-foto { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; }
   .moto-sec .wrap { display: grid; gap: 2rem; align-items: center; }
@@ -131,7 +130,7 @@
   .moto-sec .titulo { margin: 0; }
   @media (min-width: 880px) {
     .hero-cuerpo .wrap { grid-template-columns: 1.4fr .6fr; align-items: center; }
-    .sello { justify-self: end; width: clamp(240px, 24vw, 320px); }
+    .sello { justify-self: end; width: clamp(240px, 26vw, 340px); }
   }
 
   /* ---------- Cinta de pueblos ---------- */
@@ -292,7 +291,7 @@
           <a class="btn claro" href="#pedir">Llenar el pedido</a>
         </div>
       </div>
-      <img class="sello" id="sello" src="img/jasson.jpg" alt="Jasson, el mensajero de JassGo" width="600" height="890" fetchpriority="high">
+      <img class="sello" id="sello" src="img/icon-512.png" alt="Logo JassGo: mensajero en moto" width="340" height="340">
     </div>
   </div>
 </section>
