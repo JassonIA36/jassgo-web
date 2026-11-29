@@ -247,7 +247,38 @@
   .flota svg { width: 2rem; height: 2rem; }
   .flota:active { transform: scale(.94); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
   @media (max-width: 879px) { header.top .btn.wa { display: none; } }
-  @media (min-width: 880px) { .flota { display: none; } }
+
+  /* ---------- Menú ---------- */
+  header.top { position: relative; z-index: 20; }
+  header.top .wrap { position: relative; }
+  .menu a {
+    display: flex; align-items: center; min-height: 3.25rem; padding: .75rem 1.1rem;
+    color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; border-radius: 14px;
+  }
+  .menu a:active { background: rgba(255,255,255,.1); }
+  .burger {
+    display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; cursor: pointer;
+    background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.4); border-radius: 50%;
+  }
+  .burger svg { width: 1.5rem; height: 1.5rem; grid-area: 1 / 1; }
+  .burger .i-cerrar, .burger[aria-expanded="true"] .i-abrir { display: none; }
+  .burger[aria-expanded="true"] .i-cerrar { display: block; }
+  @media (max-width: 1039px) {
+    .menu {
+      position: absolute; top: calc(100% + .6rem); left: 0; right: 0; padding: .5rem;
+      background: var(--noche2); border: 2px solid rgba(255,255,255,.14); border-radius: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,.4);
+      opacity: 0; visibility: hidden; transform: translateY(-8px);
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease), visibility 0s linear 180ms;
+    }
+    .menu.abierto { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  }
+  @media (min-width: 1040px) {
+    .burger { display: none; }
+    .menu { display: flex; gap: .25rem; }
+    .menu a { min-height: 2.75rem; font-size: .98rem; padding: .6rem .9rem; }
+    @media (hover: hover) and (pointer: fine) { .menu a:hover { background: rgba(255,255,255,.1); } }
+  }
 
   /* margen lateral en la propia sección con fondo, no solo en el contenedor */
 
@@ -269,6 +300,16 @@
   <header class="top">
     <div class="wrap">
       <span class="marca"><img src="img/jassgo-logo.jpg" alt="" width="48" height="48"><span id="marca">JassGo</span></span>
+      <nav class="menu" id="menu" aria-label="Menú principal">
+        <a href="#ruta">Dónde recogemos</a>
+        <a href="#llevamos">Qué llevamos</a>
+        <a href="#como">Cómo funciona</a>
+        <a href="#pedir">Hacer pedido</a>
+      </nav>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">
+        <svg class="i-abrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="i-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
       <a class="btn wa" href="#" aria-label="Escribir por WhatsApp">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.4 1.35-1.95 1.4-.5.05-1.1.07-1.8-.12a14 14 0 0 1-6.1-5.1c-.9-1.2-1.5-2.5-1.4-3.7.1-.9.55-1.5 1-1.8.2-.2.5-.2.7-.2h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6c-.1.2-.3.3-.1.6.9 1.5 2.1 2.5 3.6 3.2.3.1.5.1.6-.1l.7-.9c.2-.2.4-.2.6-.1l1.9.9c.2.1.4.2.4.4 0 .2 0 .9-.2 1.8Z"/></svg>
         WhatsApp
@@ -303,7 +344,7 @@
 </div>
 
 <main>
-  <section class="bloque moto-sec">
+  <section class="bloque moto-sec" id="moto">
     <div class="wrap">
       <img class="moto-foto" src="img/moto.jpg" alt="La moto negra con parrilla trasera en la que se hacen los envíos" width="899" height="600" loading="lazy">
       <div class="titulo">
@@ -327,7 +368,7 @@
     </div>
   </section>
 
-  <section class="bloque">
+  <section class="bloque" id="llevamos">
     <div class="wrap">
       <div class="titulo"><h2>Qué llevamos</h2><p>Si cabe en la caja de la moto, lo llevamos.</p></div>
       <div class="fichas">
@@ -350,7 +391,7 @@
     </div>
   </section>
 
-  <section class="bloque pasos">
+  <section class="bloque pasos" id="como">
     <div class="wrap">
       <h2>Así de fácil</h2>
       <ol>
@@ -471,6 +512,19 @@
     const msg = `Hola, quiero un envío.\nRecoger en: ${origen.value}\nEntregar en: ${destino.value}\nQué envío: ${detalle}` + (dir ? `\nDirección: ${dir}` : "") + `\n¿Me confirmas el valor?`;
     window.open(wa(msg), "_blank", "noopener");
   });
+
+  /* ---- Menú del celular ---- */
+  const burger = $("#burger"), menu = $("#menu");
+  const cerrarMenu = () => { menu.classList.remove("abierto"); burger.setAttribute("aria-expanded", "false"); burger.setAttribute("aria-label", "Abrir menú"); };
+  burger.addEventListener("click", () => {
+    const abrir = !menu.classList.contains("abierto");
+    menu.classList.toggle("abierto", abrir);
+    burger.setAttribute("aria-expanded", String(abrir));
+    burger.setAttribute("aria-label", abrir ? "Cerrar menú" : "Abrir menú");
+  });
+  menu.addEventListener("click", (e) => { if (e.target.closest("a")) cerrarMenu(); });
+  addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarMenu(); });
+  document.addEventListener("click", (e) => { if (!e.target.closest("#menu, #burger")) cerrarMenu(); });
 
   pintar(); llenarSelects();
   addEventListener("resize", medir);
