@@ -106,8 +106,8 @@
 
   header.top { padding: calc(1rem + env(safe-area-inset-top, 0px)) 0 0; }
   header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .marca { display: inline-flex; align-items: center; gap: .65rem; font-family: "Archivo", sans-serif; font-stretch: 118%; font-weight: 900; font-size: 1.35rem; letter-spacing: -.02em; }
-  .marca img { width: 48px; height: 48px; border-radius: 12px; display: block; }
+  .marca { display: inline-flex; align-items: center; gap: .75rem; font-family: "Archivo", sans-serif; font-stretch: 118%; font-weight: 900; font-size: 1.35rem; letter-spacing: -.02em; }
+  .marca img { width: 64px; height: 64px; border-radius: 14px; display: block; }
   .top .btn { min-height: 3rem; padding: .85rem 1.5rem; font-size: .95rem; box-shadow: none; }
   .top .btn:active { transform: scale(.96); box-shadow: none; }
 
@@ -121,7 +121,7 @@
   .hero-sub strong { color: #fff; }
   .acciones { display: flex; flex-wrap: wrap; gap: 1rem; }
   .sello {
-    width: clamp(150px, 38vw, 300px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12%;
+    width: clamp(210px, 60vw, 380px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12%;
     box-shadow: 0 24px 60px rgba(0,0,0,.45); justify-self: start; rotate: -5deg;
   }
   .moto-foto { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 28px; }
@@ -130,7 +130,7 @@
   .moto-sec .titulo { margin: 0; }
   @media (min-width: 880px) {
     .hero-cuerpo .wrap { grid-template-columns: 1.4fr .6fr; align-items: center; }
-    .sello { justify-self: end; width: clamp(240px, 26vw, 340px); }
+    .sello { justify-self: end; width: clamp(320px, 33vw, 460px); }
   }
 
   /* ---------- Cinta de pueblos ---------- */
@@ -299,7 +299,7 @@
 
   <header class="top">
     <div class="wrap">
-      <span class="marca"><img src="img/jassgo-logo.jpg" alt="" width="48" height="48"><span id="marca">JassGo</span></span>
+      <span class="marca"><img src="img/jassgo-logo.jpg" alt="" width="64" height="64"><span id="marca">JassGo</span></span>
       <nav class="menu" id="menu" aria-label="Menú principal">
         <a href="#ruta">Dónde recogemos</a>
         <a href="#llevamos">Qué llevamos</a>
