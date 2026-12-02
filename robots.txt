@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jassgo.pages.dev/sitemap.xml
+Sitemap: https://jassgo.shop/sitemap.xml
